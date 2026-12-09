@@ -14,7 +14,7 @@ export default function Home() {
             </h1>
             <p className="prose-body mt-6">
               Gray Atherton and Liam Cross run the Neuroplay Lab, researching games, autism and
-              social connection. We publish the science, advise the games industry, and make games
+              social connection. We conduct and publish the science, advise the games industry, and make games
               of our own.
             </p>
             <div className="mt-8">
@@ -38,11 +38,13 @@ export default function Home() {
 
       {/* H2 Proof strip */}
       <section aria-label="Credentials" className="border-y-2 border-ink bg-sand">
-        <ul className="container-page grid gap-px py-0 sm:grid-cols-2 lg:grid-cols-4">
+        <ul className="container-page grid gap-px py-0 sm:grid-cols-2 lg:grid-cols-3">
           {proof.map((p) => (
-            <li key={p.text} className="flex flex-col gap-3 py-6 sm:px-5 sm:first:pl-0 sm:last:pr-0">
-              <span aria-hidden className={`h-2 w-12 rounded-full border-2 border-ink ${p.tone}`} />
-              <span className="font-serif text-xl font-bold leading-snug">{p.text}</span>
+            <li key={p.text} className="flex flex-col gap-3 ">
+              <Link href={p.page} className={`flex flex-col bg-opacity-0 hover:bg-opacity-50 ${p.tone} rounded-lg py-6 sm:px-5`}>
+                <span aria-hidden className={`h-2 w-12 rounded-full border-2 border-ink ${p.tone}`} />
+                <span className="font-serif text-xl font-bold leading-snug">{p.text}</span>
+              </Link>
             </li>
           ))}
         </ul>
@@ -85,7 +87,7 @@ export default function Home() {
             ))}
           </ul>
           <p className="mt-6">
-            <Link href="/news" className="link">See all news and press</Link>
+            <Link href="/news" className="link-chip">See all news and press</Link>
           </p>
         </div>
       </section>
