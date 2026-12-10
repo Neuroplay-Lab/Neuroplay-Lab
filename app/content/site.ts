@@ -27,7 +27,7 @@ export const pressKit = { href: "/news/press-kit", label: "Press kit" };
 
 export const proof = [
   { text: "+60 peer-reviewed research papers, covering topics such as: understanding autism, building social skills and reducing prejudice through gameplay", tone: "bg-green", page: "/research" },
-  { text: "An open dataset of more than 1,500 board gamers' demographics, preferences and motivations in game play", tone: "bg-pink", page: "/research/measures-and-code" },
+  { text: "An open dataset of more than 1,500 board gamers' demographics, preferences and motivations in game play", tone: "bg-pink", page: "/research/measures-and-code#open-dataset" },
   {
     text: "Covered by Newsweek, Forbes, the New York Times Magazine and Scientific American",
     tone: "bg-sky",

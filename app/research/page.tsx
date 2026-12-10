@@ -20,8 +20,10 @@ export default function Research() {
         <div className="container-page">
           <h1 className="text-4xl leading-[1.08] sm:text-5xl lg:text-6xl">Research</h1>
           <p className="prose-body mt-6">
-            We have published numerous peer-reviewed papers on tabletop gaming for social
-            good, and co-founded the Games and Psychology Research Group at the University of
+            We have published 60+ peer-reviewed papers on tabletop gaming for social
+            good, and co-founded the <a href="https://researchportal.plymouth.ac.uk/en/organisations/games-research-group/" className="link">
+              Games and Psychology Research Group
+            </a> at the University of
             Plymouth.
           </p>
         </div>

@@ -37,7 +37,7 @@ export default function MeasuresAndCode() {
               <h2 className="text-3xl sm:text-4xl">{kind}</h2>
               <ul className="mt-6 grid gap-5 sm:grid-cols-2 lg:grid-cols-3">
                 {items.map((m) => (
-                  <li key={m.name} className="card flex flex-col gap-3 bg-paper p-6">
+                  <li key={m.name} className="card flex flex-col gap-3 bg-paper p-6" id={m.linkRef ? m.linkRef : undefined}>
                     <h3 className="text-xl">{m.name}</h3>
                     {m.description && <p className="text-ink-soft">{m.description}</p>}
                     <p className="text-sm text-ink-soft">{m.licence ?? defaultLicence}</p>
