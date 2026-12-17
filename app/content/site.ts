@@ -19,7 +19,7 @@ export const nav = [
   { href: "/research", label: "Research" },
   { href: "/games", label: "Games" },
   { href: "/team", label: "Team" },
-  { href: "/news", label: "News & press" },
+  { href: "/news", label: "News, press & events" },
 ];
 export const ctaLink = { href: "/work-with-us", label: "Work with us" };
 export const returnHome = { href: "/", label: "Home page" };
