@@ -44,7 +44,7 @@ export type Topic = {
   intro: string[];
   findings?: { text: string; links?: Link[] }[];
   more?: { heading: string; body: string[] }[];
-  videos?: { id: string; title: string }[];
+  videos?: { id: string; title: string; featured?: boolean }[];
   pressIds?: string[]; // ids from pressArticles.json
   match: (tags: string[]) => boolean;
   next: "consultancy" | "academic";
@@ -64,15 +64,70 @@ export const topics: Topic[] = [
       "Our work focuses on how tabletop role-playing games and board games improve social skills, and how this can benefit autistic and otherwise neurodivergent people. We are also interested in exploring why it is that certain people are drawn to the hobby in the first place; and how environments can be designed to be more inclusive, accessible, and meaningful for diverse communities.",
       "We study the board gaming community directly, including an open dataset of more than 1,500 board gamers, and have developed a qualitative research method that uses the game Dixit.",
     ],
-    // TODO (client): add 3-5 plain-language key findings for this topic, each with a link to the paper.
-    // findings: [{ text: "...", links: [{ label: "...", href: "..." }] }],
+    findings: [
+      {
+        text: "We have produced an open dataset of more than 1,500 board gamers.",
+        links: [
+          {
+            label: "Access for your research",
+            href: "https://osf.io/tu8yq"
+          },
+        ],
+      },
+      {
+        text: "Autistic individuals are overrepresented in this hobby compared to the general population.",
+        links: [
+          {
+            label: "Read the paper",
+            href: "https://link.springer.com/article/10.1007/s10803-024-06408-0"
+          },
+        ],
+      },
+      {
+        text: "Board games are challenging but encouraged growth as an alternative vehicle for forging social relationships.",
+        links: [
+          {
+            label: "Read the paper",
+            href: "https://link.springer.com/article/10.1007/s10803-024-06408-0"
+          },
+        ],
+      },
+      {
+        text: "Dixit cards helped participants express complex experiences through images and metaphors.",
+        links: [
+          {
+            label: "Read the paper",
+            href: "https://link.springer.com/article/10.1007/s44202-025-00340-9"
+          },
+        ],
+      },
+      {
+        text: "Role-play offers a safe way for autistic individuals to connect with others; finding that their characters' experiences could positively affect their self-esteem.",
+        links: [
+          {
+            label: "Read the paper",
+            href: "https://researchportal.plymouth.ac.uk/en/publications/a-critical-hit-dungeons-and-dragons-as-a-buff-for-autistic-people/"
+          },
+        ],
+      },
+      {
+        text: "Autistic individuals find D&D enjoyable, with the social interactions being easier than in everyday life.",
+        links: [
+          {
+            label: "Read the paper",
+            href: "https://researchportal.plymouth.ac.uk/en/publications/a-critical-hit-dungeons-and-dragons-as-a-buff-for-autistic-people/"
+          },
+        ],
+      },
+    ],
     videos: [
+      { id: "Br4BieY1LLs", title: `"Neurogenesis : Designing play with and for neurodivergent minds" - Educators Day SPIEL 2026`, featured: true },
       { id: "P3Fpc2mpE0s", title: "Board Gaming on the Spectrum - Liam Cross, Edge Hill University, UK" },
       { id: "pGyHYireQCs", title: "EDUCATORS' DAY - Asmodee Research: Boardgames as an education and care practice | SPIEL 2022" },
       { id: "uJHCDN_oXZw", title: "Full presentation: Autism and board games, presentation by Drs Liam Cross and Gray Atherton" },
       { id: "sETDcjN08b8", title: "Full Mandi Hutchinson's interview of Drs Liam Cross and Gray Atherton about autism and board games" },
     ],
-    match: (t) => t.includes("gamification"),
+    match: (t) => t.includes("gamification") && !t.includes("digital-games") && !t.includes("vr"),
     next: "consultancy",
   },
   {
@@ -135,17 +190,39 @@ export const topics: Topic[] = [
     image: { src: "/research-topic-banners/autism-wellbeing.webp", alt: "A couple with linked arms and holding hands" },
     intro: [
       "Much of our research aims to improve social outcomes for autistic people of all ages. Some of this work looks at how quality of life can be improved, particularly for people diagnosed later in life. Other work, following our finding that autistic people are interested in the non-human, explores how human-animal contact can benefit autistic people.",
+      "We are exploring hobbies that may be particularly engaging for autistic people, including board gaming and role-playing games.",
+      "We are also exploring autistic people's special interests, and how these can be used to include autistic people in the community and improve the connection between autistic and non-autistic people.",
     ],
-    more: [
+    findings: [
       {
-        heading: "Current projects",
-        body: [
-          "We are exploring hobbies that may be particularly engaging for autistic people, including board gaming and role-playing games.",
-          "We are also exploring autistic people's special interests, and how these can be used to include autistic people in the community and improve the connection between autistic and non-autistic people.",
+        text: "Later-in-life diagnosis is associated with a lower quality of life and higher trait levels.",
+        links: [
+          {
+            label: "Read the paper",
+            href: "https://link.springer.com/article/10.1007/s10803-021-05235-x"
+          },
+        ],
+      },
+      {
+        text: "Adults may be empowered by a later-in-life diagnosis, however they still require specialized supports.",
+        links: [
+          {
+            label: "Read the paper",
+            href: "https://link.springer.com/article/10.1007/s10803-021-05235-x",
+          }
+        ],
+      },
+      {
+        text: "Autistic pet owners experience greater levels ofloneliness and are more likely to substitute pets for people.",
+        links: [
+          {
+            label: "Read the paper",
+            href: "https://onlinelibrary.wiley.com/doi/abs/10.1002/aur.2975",
+          }
         ],
       },
     ],
-videos: [
+    videos: [
       { id: "V-wcTCVh-oc", title: "Pet Ownership and Autism" },
       { id: "_9ctfGPeEIY", title: "How Age - and Age of Diagnosis - Affect Quality of Life" },
       { id: "sD20xIDp-Jc", title: "Gender and Autism" },
@@ -163,6 +240,7 @@ videos: [
     intro: [
       "Anthropomorphism, or seeing the non-human as human, is one of our most natural social inclinations. By making the non-human human, we can better predict and understand behaviour. It is essentially an extension of theory of mind. Because of this link, many researchers proposed that autistic people might anthropomorphise less than non-autistic people. A great deal of work now shows this is not the case.",
       "Our work started with a qualitative study of how autistic adolescents approached a theory of mind task, and a review that found a clear link between autism and anthropomorphism. We then developed anthropomorphic versions of popular theory of mind tasks, including a cartoon version of the Reading the Mind in the Eyes task and an animal version of the Faux Pas task.",
+      "Using these anthropomorphised versions, autistic people often do just as well as, or in some cases even outperform, neurotypical people in ToM tasks.",
     ],
     findings: [
       {
@@ -185,8 +263,41 @@ videos: [
         links: [{ label: "Read the paper", href: "https://onlinelibrary.wiley.com/doi/full/10.1002/aur.2782" }],
       },
     ],
+    // videos: [
+    //   { id: "V-wcTCVh-oc", title: "Pet Ownership and Autism" },
+    //   { id: "_9ctfGPeEIY", title: "How Age - and Age of Diagnosis - Affect Quality of Life" },
+    //   { id: "sD20xIDp-Jc", title: "Gender and Autism" },
+    // ],
     match: (t) => t.includes("anthropomorphism") || t.includes("theory of mind"),
     next: "academic",
+  },
+    {
+    slug: "digital-games-and-experiences",
+    title: "Digital games and experiences",
+    short:
+      "How video games, virtual reality and immersive experiences shape social behaviour, and how they can support neurodivergent players.",
+    tone: "bg-amber-500",
+    image: { src: "/research-topic-banners/digital-games.webp", alt: "A person using a virtual reality headset" }, // TODO: add image
+    intro: [
+      "Digital games, virtual reality (VR) and augmented reality (AR) give us controlled but engaging spaces to study how people interact. We use immersive, game-like experiences to explore social processing, coordination and connection.",
+      "We also use large-scale behavioural data from games to understand how interaction patterns shape cooperation, identity and group dynamics, and how game content and structure influence attitudes and social perception, including stereotypes, prejudice and representation.",
+      "Alongside this, we explore how alternative character forms, such as cartoon or non-human avatars, can support social understanding in neurodivergent populations. Our aim is evidence-based guidance for designing more inclusive and socially meaningful games.",
+    ],
+    findings: [
+      {
+        text: "We have built GrooVR, an open access VR drumming application for fostering pro-sociality.",
+        links: [
+          { label: "Read the paper", href: "https://www.frontiersin.org/journals/psychology/articles/10.3389/fpsyg.2025.1536761/full" },
+          { label: "Download", href: "https://drive.google.com/drive/folders/1ub3A-7d8ujwjKQdPjouQsD5sbf-l86vi?usp=share_link" },
+          { label: "Source code", href: "https://github.com/Neuroplay-Lab/VR-Drumming" },
+        ],
+      },
+    ],
+    videos: [
+      { id: "KOLQowzoHBA", title: "An open access virtual reality application for fostering pro-sociality - Dr. Liam Cross", featured: true },
+    ],
+    match: (t) => t.includes("digital-games") || t.includes("vr"),
+    next: "consultancy",
   },
 ];
 
@@ -208,6 +319,7 @@ export type Measure = {
   description?: string;
   href?: string;
   linkLabel?: string;
+  linkRef?: string;
   licence?: string;
 };
 
@@ -238,7 +350,7 @@ export const measures: Measure[] = [
     linkLabel: "Download",
   },
   { name: "GrooVR source files", kind: "Software and code", description: "Source code for the GrooVR application.", href: "https://github.com/Neuroplay-Lab/VR-Drumming", linkLabel: "View on GitHub" },
-  { name: "Open dataset of more than 1,500 board gamers", kind: "Datasets" },
+  { name: "Open dataset of more than 1,500 board gamers", kind: "Datasets", href: "https://osf.io/tu8yq", linkLabel: "View on OSF", linkRef: "open-dataset"},
 ];
 
 export const linkLabelFor = (m: Measure) => {
