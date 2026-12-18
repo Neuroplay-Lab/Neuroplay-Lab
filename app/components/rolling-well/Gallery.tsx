@@ -162,7 +162,7 @@ export default function Gallery() {
               Promo Video
             </h2>
             <div className="grid gap-6 p-6 items-center justify-center">
-              <video key={promoVideo.src} src={fileUrl(promoVideo.src)} poster={fileUrl(promoVideo.poster)} controls autoPlay playsInline className="max-w-full rounded-lg" style={{ maxHeight: "78vh" }} />
+              <video key={promoVideo.src} src={fileUrl(promoVideo.src)} poster={fileUrl(promoVideo.poster)} controls playsInline className="max-w-full rounded-lg" style={{ maxHeight: "78vh" }} />
             </div>
           </div>
         <div className="flex flex-col lg:flex-row lg:items-end justify-between gap-6 mb-10">
